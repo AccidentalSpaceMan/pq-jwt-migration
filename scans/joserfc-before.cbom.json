@@ -1,0 +1,1854 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:97ef4fa0-712f-4d59-a26e-ff3c5b238f0c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-29T00:23:29Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "crypto-inventory-scanner",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "application",
+      "name": "joserfc"
+    },
+    "properties": [
+      {
+        "name": "cryptoinv:rulesVersion",
+        "value": "2026.11.1"
+      },
+      {
+        "name": "cryptoinv:filesScanned",
+        "value": "55"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:SHA1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 323,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA1",
+            "additionalContext": "padding.OAEP(padding.MGF1(hashes.SHA1()), hashes.SHA1(), None),"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "SHA1"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "BROKEN"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Practical collisions since 2017 (the SHAttered attack); browsers and CAs dropped it."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Use SHA-256, SHA-384 or SHA-3."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:INSECURE_RANDOM",
+      "name": "random module used for a secret",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_keys.py",
+            "line": 173,
+            "symbol": "random.choice",
+            "additionalContext": "return random.choice(keys)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "INSECURE_RANDOM"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "BROKEN"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Python's random module (Mersenne Twister) is predictable: after seeing 624 outputs, an attacker can predict every future value."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Use the secrets module (secrets.token_hex, secrets.choice) or os.urandom."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:CBC",
+      "name": "CBC mode",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "cbc"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 17,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+            "additionalContext": "from cryptography.hazmat.primitives.ciphers.modes import CBC, GCM"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 57,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+            "additionalContext": "cipher = Cipher(AES(ekey), CBC(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 72,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+            "additionalContext": "cipher = Cipher(AES(dkey), CBC(iv))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "CBC"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Hides data but doesn't detect tampering; without a separate MAC it's open to padding-oracle attacks."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Use an authenticated mode: AES-GCM or ChaCha20-Poly1305."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ECDH",
+      "name": "ECDH key exchange",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 5,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDH",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ec import ("
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 147,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDH",
+            "additionalContext": "return self.private_key.exchange(ECDH(), pubkey)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "ECDH"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Strong today, but broken by Shor's algorithm; recorded traffic can be decrypted later."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Move to hybrid key exchange: X25519 + ML-KEM."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLKEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ED25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc8037/jws_eddsa.py",
+            "line": 3,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey"
+          },
+          {
+            "location": "_rfc8037/jws_eddsa.py",
+            "line": 18,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "if not isinstance(op_key, (Ed25519PrivateKey, Ed448PrivateKey)):"
+          },
+          {
+            "location": "_rfc8037/jws_eddsa.py",
+            "line": 24,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "if not isinstance(op_key, (Ed25519PublicKey, Ed448PublicKey)):"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 6,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 26,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey | X448PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 27,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519PrivateKey | X448PrivateKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 37,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "\"Ed25519\": Ed25519PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 43,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "\"Ed25519\": Ed25519PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 54,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519PrivateKey, X448PrivateKey)"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 61,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "Ed25519PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 62,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "Ed25519PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 177,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "Ed25519PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 181,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "Ed25519PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 309,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "if isinstance(key, (Ed25519PublicKey, Ed25519PrivateKey)):"
+          },
+          {
+            "location": "_rfc9864/jws_eddsa.py",
+            "line": 5,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey"
+          },
+          {
+            "location": "_rfc9864/jws_eddsa.py",
+            "line": 26,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey",
+            "additionalContext": "op_key = cast(Ed25519PrivateKey | Ed448PrivateKey, key.get_op_key(\"sign\"))"
+          },
+          {
+            "location": "_rfc9864/jws_eddsa.py",
+            "line": 30,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey",
+            "additionalContext": "op_key = cast(Ed25519PublicKey | Ed448PublicKey, key.get_op_key(\"verify\"))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "ED25519"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Excellent classical signature, but Shor's algorithm breaks it."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Pair it with ML-DSA in a hybrid signature, then move to ML-DSA."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLDSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ED448",
+      "name": "Ed448",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc8037/jws_eddsa.py",
+            "line": 2,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448PrivateKey, Ed448PublicKey"
+          },
+          {
+            "location": "_rfc8037/jws_eddsa.py",
+            "line": 18,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "if not isinstance(op_key, (Ed25519PrivateKey, Ed448PrivateKey)):"
+          },
+          {
+            "location": "_rfc8037/jws_eddsa.py",
+            "line": 24,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "if not isinstance(op_key, (Ed25519PublicKey, Ed448PublicKey)):"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 5,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448PrivateKey, Ed448PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 26,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey | X448PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 27,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519PrivateKey | X448PrivateKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 38,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "\"Ed448\": Ed448PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 44,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "\"Ed448\": Ed448PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 54,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519PrivateKey, X448PrivateKey)"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 63,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "Ed448PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 64,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "Ed448PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 178,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "Ed448PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 182,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "Ed448PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 311,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "elif isinstance(key, (Ed448PublicKey, Ed448PrivateKey)):"
+          },
+          {
+            "location": "_rfc9864/jws_eddsa.py",
+            "line": 4,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448PrivateKey, Ed448PublicKey"
+          },
+          {
+            "location": "_rfc9864/jws_eddsa.py",
+            "line": 26,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey",
+            "additionalContext": "op_key = cast(Ed25519PrivateKey | Ed448PrivateKey, key.get_op_key(\"sign\"))"
+          },
+          {
+            "location": "_rfc9864/jws_eddsa.py",
+            "line": 30,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PublicKey",
+            "additionalContext": "op_key = cast(Ed25519PublicKey | Ed448PublicKey, key.get_op_key(\"verify\"))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "ED448"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Strong classical signature, but Shor's algorithm breaks it."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Pair it with ML-DSA in a hybrid signature, then move to ML-DSA."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLDSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ECC",
+      "name": "Elliptic-curve keys (ECDSA)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 5,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ec import ("
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 41,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "_cryptography_key_types = (EllipticCurvePrivateKey, EllipticCurvePublicKey)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 43,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurve",
+            "additionalContext": "_dss_curves: dict[str, type[EllipticCurve]] = {}"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 47,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurve",
+            "additionalContext": "def register_curve(cls, name: str, curve: type[EllipticCurve]) -> None:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 52,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "def generate_private_key(cls, name: str) -> EllipticCurvePrivateKey:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 57,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+            "additionalContext": "return generate_private_key(curve=curve)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 60,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "def import_private_key(cls, obj: ECDictKey) -> EllipticCurvePrivateKey:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 65,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers",
+            "additionalContext": "public_numbers = EllipticCurvePublicNumbers("
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 71,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateNumbers",
+            "additionalContext": "private_numbers = EllipticCurvePrivateNumbers(d, public_numbers)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 75,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "def export_private_key(cls, key: EllipticCurvePrivateKey) -> ECDictKey:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 86,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey",
+            "additionalContext": "def import_public_key(cls, obj: ECDictKey) -> EllipticCurvePublicKey:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 91,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicNumbers",
+            "additionalContext": "public_numbers = EllipticCurvePublicNumbers("
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 99,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey",
+            "additionalContext": "def export_public_key(cls, key: EllipticCurvePublicKey) -> ECDictKey:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 111,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+            "additionalContext": "ECBinding.register_curve(\"P-256\", SECP256R1)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 112,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.SECP384R1",
+            "additionalContext": "ECBinding.register_curve(\"P-384\", SECP384R1)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 113,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.SECP521R1",
+            "additionalContext": "ECBinding.register_curve(\"P-521\", SECP521R1)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 116,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "class ECKey(CurveKey[EllipticCurvePrivateKey, EllipticCurvePublicKey]):"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 130,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "return isinstance(self.raw_value, EllipticCurvePrivateKey)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 133,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey",
+            "additionalContext": "def public_key(self) -> EllipticCurvePublicKey:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 134,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "if isinstance(self.raw_value, EllipticCurvePrivateKey):"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 139,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "def private_key(self) -> EllipticCurvePrivateKey | None:"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 140,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "if isinstance(self.raw_value, EllipticCurvePrivateKey):"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 161,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "value: AnyKey | EllipticCurvePrivateKey | EllipticCurvePublicKey,"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 166,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "if isinstance(value, (EllipticCurvePrivateKey, EllipticCurvePublicKey)):"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 252,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.derive_private_key",
+            "additionalContext": "raw_key = derive_private_key(d, curve)"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 261,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+            "additionalContext": "raw_key: EllipticCurvePrivateKey,"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 20,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ec import ECDSA"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 177,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+            "additionalContext": "der_sig = op_key.sign(msg, ECDSA(self.hash_alg()))"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 195,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+            "additionalContext": "op_key.verify(der_sig, msg, ECDSA(self.hash_alg()))"
+          },
+          {
+            "location": "_rfc8812/__init__.py",
+            "line": 1,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.SECP256K1",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ec import SECP256K1"
+          },
+          {
+            "location": "_rfc8812/__init__.py",
+            "line": 11,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.SECP256K1",
+            "additionalContext": "ECKey.binding.register_curve(\"secp256k1\", SECP256K1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "ECC"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Strong today, but Shor's algorithm breaks elliptic curves too."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Plan a move to ML-DSA, usually as a hybrid first."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLDSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:PBKDF2",
+      "name": "PBKDF2 (low or unknown iteration count)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 242,
+            "symbol": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "additionalContext": "pbkdf2 = PBKDF2HMAC("
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 264,
+            "symbol": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "additionalContext": "kdf = PBKDF2HMAC("
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 295,
+            "symbol": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+            "additionalContext": "pbkdf2 = PBKDF2HMAC("
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "PBKDF2"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Only as strong as its iteration count. Below 600,000 (OWASP's minimum for SHA-256) it's cheap to brute-force with GPUs. If no count is shown, the scanner couldn't read it, so check it by hand."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Raise iterations to 600,000 or more, or switch to Argon2id or scrypt."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:RSA",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 5,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.rsa import ("
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 39,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "_cryptography_key_types = (RSAPrivateKey, RSAPublicKey)"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 42,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "def generate_private_key(size: int) -> RSAPrivateKey:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 43,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+            "additionalContext": "return generate_private_key(public_exponent=65537, key_size=size)"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 46,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "def import_private_key(cls, obj: RSADictKey) -> RSAPrivateKey:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 51,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers",
+            "additionalContext": "public_numbers = RSAPublicNumbers(base64_to_int(obj[\"e\"]), base64_to_int(obj[\"n\"]))"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 54,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers",
+            "additionalContext": "numbers = RSAPrivateNumbers("
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 65,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_recover_prime_factors",
+            "additionalContext": "p, q = rsa_recover_prime_factors(public_numbers.n, d, public_numbers.e)"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 66,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers",
+            "additionalContext": "numbers = RSAPrivateNumbers("
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 70,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmp1",
+            "additionalContext": "dmp1=rsa_crt_dmp1(d, p),"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 71,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmq1",
+            "additionalContext": "dmq1=rsa_crt_dmq1(d, q),"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 72,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp",
+            "additionalContext": "iqmp=rsa_crt_iqmp(p, q),"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 79,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "def export_private_key(cls, key: RSAPrivateKey) -> RSADictKey:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 93,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey",
+            "additionalContext": "def import_public_key(cls, obj: RSADictKey) -> RSAPublicKey:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 94,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicNumbers",
+            "additionalContext": "numbers = RSAPublicNumbers(base64_to_int(obj[\"e\"]), base64_to_int(obj[\"n\"]))"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 98,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey",
+            "additionalContext": "def export_public_key(cls, key: RSAPublicKey) -> dict[str, str]:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 103,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "class RSAKey(AsymmetricKey[RSAPrivateKey, RSAPublicKey]):"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 122,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "return isinstance(self.raw_value, RSAPrivateKey)"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 125,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey",
+            "additionalContext": "def public_key(self) -> RSAPublicKey:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 126,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "if isinstance(self.raw_value, RSAPrivateKey):"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 131,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "def private_key(self) -> RSAPrivateKey | None:"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 132,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "if isinstance(self.raw_value, RSAPrivateKey):"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 139,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "value: AnyKey | RSAPrivateKey | RSAPublicKey,"
+          },
+          {
+            "location": "_rfc7518/rsa_key.py",
+            "line": 144,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+            "additionalContext": "if isinstance(value, (RSAPrivateKey, RSAPublicKey)):"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "RSA"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Safe against today's computers at 2048+ bits, but Shor's algorithm on a quantum computer breaks it. Data encrypted today can be recorded and decrypted later (harvest now, decrypt later)."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Plan a move to ML-KEM (encryption/key exchange) or ML-DSA (signatures), usually as a hybrid first."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLKEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:X25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 8,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 26,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey",
+            "additionalContext": "PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey | X448PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 27,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519PrivateKey | X448PrivateKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 39,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey",
+            "additionalContext": "\"X25519\": X25519PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 45,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "\"X25519\": X25519PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 54,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519PrivateKey, X448PrivateKey)"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 65,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey",
+            "additionalContext": "X25519PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 66,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "X25519PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 137,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey",
+            "additionalContext": "pubkey = cast(X25519PublicKey | X448PublicKey, key.get_op_key(\"deriveKey\"))"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 140,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "if isinstance(self.private_key, X25519PrivateKey) and isinstance(pubkey, X25519PublicKey):"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 179,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey",
+            "additionalContext": "X25519PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 183,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey",
+            "additionalContext": "X25519PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 313,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey",
+            "additionalContext": "elif isinstance(key, (X25519PublicKey, X25519PrivateKey)):"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "X25519"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Excellent classical key exchange, but Shor's algorithm breaks it; recorded traffic can be decrypted later."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Pair it with ML-KEM in a hybrid (like TLS's X25519MLKEM768)."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLKEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:X448",
+      "name": "X448",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 7,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.x448 import X448PrivateKey, X448PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 26,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey",
+            "additionalContext": "PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey | X448PublicKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 27,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519PrivateKey | X448PrivateKey"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 40,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey",
+            "additionalContext": "\"X448\": X448PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 46,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "\"X448\": X448PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 54,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519PrivateKey, X448PrivateKey)"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 67,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey",
+            "additionalContext": "X448PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 68,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "X448PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 137,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey",
+            "additionalContext": "pubkey = cast(X25519PublicKey | X448PublicKey, key.get_op_key(\"deriveKey\"))"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 142,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "elif isinstance(self.private_key, X448PrivateKey) and isinstance(pubkey, X448PublicKey):"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 180,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey",
+            "additionalContext": "X448PrivateKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 184,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey",
+            "additionalContext": "X448PublicKey,"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 315,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey",
+            "additionalContext": "elif isinstance(key, (X448PublicKey, X448PrivateKey)):"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "X448"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Strong classical key exchange, but Shor's algorithm breaks it."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Pair it with ML-KEM in a hybrid."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLKEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 8,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "from cryptography.hazmat.primitives.ciphers.algorithms import AES"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 153,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "cipher = Cipher(AES(op_key), GCM(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 174,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "cipher = Cipher(AES(op_key), GCM(iv, tag))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 16,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "from cryptography.hazmat.primitives.ciphers.algorithms import AES"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 54,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES.block_size",
+            "additionalContext": "pad = PKCS7(AES.block_size).padder()"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 57,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "cipher = Cipher(AES(ekey), CBC(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 72,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "cipher = Cipher(AES(dkey), CBC(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 75,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES.block_size",
+            "additionalContext": "unpad = PKCS7(AES.block_size).unpadder()"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 93,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "cipher = Cipher(AES(cek), GCM(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 101,
+            "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "additionalContext": "cipher = Cipher(AES(cek), GCM(iv, tag))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "AES"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "The standard block cipher. Grover's algorithm halves key strength, so AES-256 stays very safe. Pair it with an authenticated mode such as GCM."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:AES_GCM",
+      "name": "AES-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 9,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "additionalContext": "from cryptography.hazmat.primitives.ciphers.modes import GCM"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 153,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "additionalContext": "cipher = Cipher(AES(op_key), GCM(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 174,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "additionalContext": "cipher = Cipher(AES(op_key), GCM(iv, tag))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 17,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "additionalContext": "from cryptography.hazmat.primitives.ciphers.modes import CBC, GCM"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 93,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "additionalContext": "cipher = Cipher(AES(cek), GCM(iv))"
+          },
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 101,
+            "symbol": "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "additionalContext": "cipher = Cipher(AES(cek), GCM(iv, tag))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "AES_GCM"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Authenticated encryption: keeps data secret and detects tampering. Never reuse a nonce with the same key."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:CHACHA20_POLY1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "drafts/jwe_chacha20.py",
+            "line": 1,
+            "symbol": "Crypto.Cipher.ChaCha20_Poly1305",
+            "additionalContext": "from Crypto.Cipher import ChaCha20_Poly1305"
+          },
+          {
+            "location": "drafts/jwe_chacha20.py",
+            "line": 21,
+            "symbol": "Crypto.Cipher.ChaCha20_Poly1305.new",
+            "additionalContext": "chacha = ChaCha20_Poly1305.new(key=cek, nonce=iv)"
+          },
+          {
+            "location": "drafts/jwe_chacha20.py",
+            "line": 28,
+            "symbol": "Crypto.Cipher.ChaCha20_Poly1305.new",
+            "additionalContext": "chacha = ChaCha20_Poly1305.new(key=cek, nonce=iv)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "CHACHA20_POLY1305"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Authenticated encryption that's fast even without AES hardware support."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:HKDF",
+      "name": "HKDF",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 18,
+            "symbol": "cryptography.hazmat.primitives.kdf.hkdf.HKDF",
+            "additionalContext": "from cryptography.hazmat.primitives.kdf.hkdf import HKDF"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 234,
+            "symbol": "cryptography.hazmat.primitives.kdf.hkdf.HKDF",
+            "additionalContext": "hkdf = HKDF("
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 9,
+            "symbol": "cryptography.hazmat.primitives.kdf.hkdf.HKDF",
+            "additionalContext": "from cryptography.hazmat.primitives.kdf.hkdf import HKDF"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 287,
+            "symbol": "cryptography.hazmat.primitives.kdf.hkdf.HKDF",
+            "additionalContext": "hkdf = HKDF("
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "HKDF"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Turns a shared secret into one or more strong keys."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:HMAC",
+      "name": "HMAC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jwe_encs.py",
+            "line": 46,
+            "symbol": "hmac.new",
+            "additionalContext": "d = hmac.new(key, msg, self.hash_alg).digest()"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 85,
+            "symbol": "hmac.new",
+            "additionalContext": "return hmac.new(op_key, msg, self.hash_alg).digest()"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 91,
+            "symbol": "hmac.new",
+            "additionalContext": "v_sig = hmac.new(op_key, msg, self.hash_alg).digest()"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "HMAC"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Keyed fingerprint that proves a message wasn't changed. Current when built on SHA-256 or stronger."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:CSPRNG",
+      "name": "OS secure random (CSPRNG)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7516/message.py",
+            "line": 1,
+            "symbol": "secrets",
+            "additionalContext": "import secrets"
+          },
+          {
+            "location": "_rfc7516/message.py",
+            "line": 141,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "cek = secrets.token_bytes(enc.cek_size // 8)"
+          },
+          {
+            "location": "_rfc7516/message.py",
+            "line": 216,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "cek = secrets.token_bytes(enc.cek_size // 8)"
+          },
+          {
+            "location": "_rfc7516/models.py",
+            "line": 1,
+            "symbol": "secrets",
+            "additionalContext": "import secrets"
+          },
+          {
+            "location": "_rfc7516/models.py",
+            "line": 199,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "return secrets.token_bytes(self.cek_size // 8)"
+          },
+          {
+            "location": "_rfc7516/models.py",
+            "line": 202,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "return secrets.token_bytes(self.iv_size // 8)"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 1,
+            "symbol": "secrets",
+            "additionalContext": "import secrets"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 151,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "iv = secrets.token_bytes(iv_size // 8)"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 275,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "p2s = secrets.token_bytes(16)"
+          },
+          {
+            "location": "_rfc7518/oct_key.py",
+            "line": 1,
+            "symbol": "secrets",
+            "additionalContext": "import secrets"
+          },
+          {
+            "location": "_rfc7518/oct_key.py",
+            "line": 125,
+            "symbol": "secrets.token_bytes",
+            "additionalContext": "raw_key = secrets.token_bytes(key_size // 8)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "CSPRNG"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Unpredictable randomness from the operating system, suitable for keys, tokens and nonces."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:SHA256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/derive_key.py",
+            "line": 39,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+            "additionalContext": "algorithm=hashes.SHA256(),"
+          },
+          {
+            "location": "_rfc7518/ec_key.py",
+            "line": 229,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+            "additionalContext": "algorithm = hashes.SHA256()"
+          },
+          {
+            "location": "_rfc7518/jwe_algs.py",
+            "line": 329,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+            "additionalContext": "padding.OAEP(padding.MGF1(hashes.SHA256()), hashes.SHA256(), None),"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 54,
+            "symbol": "hashlib.sha256",
+            "additionalContext": "SHA256 = hashlib.sha256"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 98,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+            "additionalContext": "SHA256 = hashes.SHA256"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 158,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+            "additionalContext": "SHA256 = hashes.SHA256"
+          },
+          {
+            "location": "_rfc8037/okp_key.py",
+            "line": 282,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+            "additionalContext": "algorithm = hashes.SHA256()"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "SHA256"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Standard, well-studied hash. Grover's algorithm only halves its strength, which still leaves plenty."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:SHA384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 55,
+            "symbol": "hashlib.sha384",
+            "additionalContext": "SHA384 = hashlib.sha384"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 99,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA384",
+            "additionalContext": "SHA384 = hashes.SHA384"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 159,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA384",
+            "additionalContext": "SHA384 = hashes.SHA384"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "SHA384"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "SHA-2 family hash with a large safety margin, including against quantum attacks."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:SHA512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 56,
+            "symbol": "hashlib.sha512",
+            "additionalContext": "SHA512 = hashlib.sha512"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 100,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA512",
+            "additionalContext": "SHA512 = hashes.SHA512"
+          },
+          {
+            "location": "_rfc7518/jws_algs.py",
+            "line": 160,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA512",
+            "additionalContext": "SHA512 = hashes.SHA512"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "SHA512"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "SHA-2 family hash with a large safety margin, including against quantum attacks."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application",
+      "dependsOn": [
+        "crypto:SHA1",
+        "crypto:INSECURE_RANDOM",
+        "crypto:CBC",
+        "crypto:ECDH",
+        "crypto:ED25519",
+        "crypto:ED448",
+        "crypto:ECC",
+        "crypto:PBKDF2",
+        "crypto:RSA",
+        "crypto:X25519",
+        "crypto:X448",
+        "crypto:AES",
+        "crypto:AES_GCM",
+        "crypto:CHACHA20_POLY1305",
+        "crypto:HKDF",
+        "crypto:HMAC",
+        "crypto:CSPRNG",
+        "crypto:SHA256",
+        "crypto:SHA384",
+        "crypto:SHA512"
+      ]
+    }
+  ]
+}

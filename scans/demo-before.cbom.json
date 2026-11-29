@@ -1,0 +1,98 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:8b7c4658-f0f8-4cbd-8661-7d9ef3cabd1a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-29T00:34:53Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "crypto-inventory-scanner",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "application",
+      "name": "pqjwt"
+    },
+    "properties": [
+      {
+        "name": "cryptoinv:rulesVersion",
+        "value": "2026.11.1"
+      },
+      {
+        "name": "cryptoinv:filesScanned",
+        "value": "2"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ECC",
+      "name": "Elliptic-curve keys (ECDSA)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "service.py",
+            "line": 21,
+            "symbol": "joserfc.jwk.ECKey",
+            "additionalContext": "from joserfc.jwk import ECKey, KeySet"
+          },
+          {
+            "location": "service.py",
+            "line": 34,
+            "symbol": "joserfc.jwk.ECKey",
+            "additionalContext": "key: ECKey = field(default_factory=lambda: ECKey.generate_key(\"P-256\", parameters={\"kid\": \"es256-1\"}))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "ECC"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Strong today, but Shor's algorithm breaks elliptic curves too."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Plan a move to ML-DSA, usually as a hybrid first."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLDSA"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application",
+      "dependsOn": [
+        "crypto:ECC"
+      ]
+    }
+  ]
+}

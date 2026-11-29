@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-jwt-migration"
+dynamic = ["version"]
+description = "Migrating a JWT token service from ECDSA (ES256) to post-quantum ML-DSA (FIPS 204, RFC 9964) with joserfc."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "AccidentalSpaceMan" }]
+requires-python = ">=3.11"
+# Milestone 3 pins this to the ML-DSA commit of github.com/AccidentalSpaceMan/joserfc.
+dependencies = ["joserfc>=1.8", "cryptography>=50"]
+
+[tool.setuptools]
+packages = ["pqjwt"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pqjwt.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
