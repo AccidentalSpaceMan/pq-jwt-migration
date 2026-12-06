@@ -1,0 +1,93 @@
+{
+  "sizes": {
+    "ES256": {
+      "public_key": 64,
+      "jwks": 189,
+      "signature": 64,
+      "token": 299
+    },
+    "Ed25519": {
+      "public_key": 32,
+      "jwks": 142,
+      "signature": 64,
+      "token": 302
+    },
+    "RS256": {
+      "public_key": 256,
+      "jwks": 436,
+      "signature": 256,
+      "token": 555
+    },
+    "ML-DSA-44": {
+      "public_key": 1312,
+      "jwks": 1853,
+      "signature": 2420,
+      "token": 3446
+    },
+    "ML-DSA-65": {
+      "public_key": 1952,
+      "jwks": 2706,
+      "signature": 3309,
+      "token": 4631
+    },
+    "ML-DSA-87": {
+      "public_key": 2592,
+      "jwks": 3559,
+      "signature": 4627,
+      "token": 6389
+    },
+    "Hybrid": {
+      "public_key": 1376,
+      "jwks": 1950,
+      "signature": 2484,
+      "token": 3671
+    }
+  },
+  "microseconds": {
+    "ES256": {
+      "keygen": 16.0,
+      "sign": 40.1,
+      "verify": 85.2
+    },
+    "Ed25519": {
+      "keygen": 30.0,
+      "sign": 41.7,
+      "verify": 105.6
+    },
+    "RS256": {
+      "keygen": 39768.3,
+      "sign": 580.1,
+      "verify": 35.3
+    },
+    "ML-DSA-44": {
+      "keygen": 105.9,
+      "sign": 505.0,
+      "verify": 117.0
+    },
+    "ML-DSA-65": {
+      "keygen": 197.1,
+      "sign": 827.0,
+      "verify": 176.8
+    },
+    "ML-DSA-87": {
+      "keygen": 256.0,
+      "sign": 982.1,
+      "verify": 257.8
+    },
+    "Hybrid": {
+      "keygen": 125.4,
+      "sign": 608.2,
+      "verify": 232.0
+    }
+  },
+  "iterations": 300,
+  "repeats": 5,
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "os": "Windows 11",
+    "python": "3.15.2",
+    "joserfc": "1.8.0 (AccidentalSpaceMan fork, RFC 9964)",
+    "cryptography": "50.0.2",
+    "openssl (cryptography)": "OpenSSL 4.0.3 29 Sep 2026"
+  }
+}

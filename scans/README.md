@@ -11,7 +11,7 @@ Milestone 3. Paths in the `.txt` reports are relative to the Project 4 folder.
 | `joserfc-after.*` | `src/joserfc` of our fork with RFC 9964 support, at `joserfc-after.commit` | built-in |
 | `demo-before.*` | `pqjwt/`: the ES256 token service | `jose-rules.json` |
 | `demo-after.*` | `pqjwt/`: the migrated service, which can run all three phases | `jose-rules.json` |
-| `demo-phase3.*` | `pqjwt/` without `legacy.py`: what a post-quantum-only deployment ships | `jose-rules.json` |
+| `demo-phase3.*` | `pqjwt/` without `legacy.py`: what a post-quantum-only deployment ships (CI also leaves out `bench.py`, the benchmark, which uses classical keys on purpose) | `jose-rules.json` |
 | `diff-*.txt` | `cryptoinv diff` between the CBOMs above | |
 
 ## What the diffs say
@@ -42,7 +42,7 @@ The scanner's grading rules are data, so `tools/make_jose_rules.py` adds detecto
 ```
 python tools/make_jose_rules.py PATH/TO/cryptoinv/rules.json
 cryptoinv scan pqjwt --rules scans/jose-rules.json --cbom scans/demo-before.cbom.json
-cryptoinv scan pqjwt --exclude legacy.py --rules scans/jose-rules.json --cbom scans/demo-phase3.cbom.json
+cryptoinv scan pqjwt --exclude legacy.py --exclude bench.py --rules scans/jose-rules.json --cbom scans/demo-phase3.cbom.json
 cryptoinv diff scans/demo-before.cbom.json scans/demo-phase3.cbom.json
 ```
 
