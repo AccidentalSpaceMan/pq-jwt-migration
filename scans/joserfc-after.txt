@@ -1,0 +1,277 @@
+Crypto inventory: joserfc/src/joserfc
+58 file(s) scanned (58 Python), 188 finding(s)
+
+BROKEN - fix now
+  SHA-1 (hash)  - 1 place
+      why: Practical collisions since 2017 (the SHAttered attack); browsers and CAs dropped it.
+      fix: Use SHA-256, SHA-384 or SHA-3.
+      _rfc7518/jwe_algs.py:323  padding.OAEP(padding.MGF1(hashes.SHA1()), hashes.SHA1(), None),
+  random module used for a secret (drbg)  - 1 place
+      why: Python's random module (Mersenne Twister) is predictable: after seeing 624 outputs, an
+           attacker can predict every future value.
+      fix: Use the secrets module (secrets.token_hex, secrets.choice) or os.urandom.
+      _keys.py:177  return random.choice(keys)
+
+LEGACY - works today, plan a migration
+  CBC mode (block-cipher)  - 3 places
+      why: Hides data but doesn't detect tampering; without a separate MAC it's open to padding-
+           oracle attacks.
+      fix: Use an authenticated mode: AES-GCM or ChaCha20-Poly1305.
+      _rfc7518/jwe_encs.py:17  from cryptography.hazmat.primitives.ciphers.modes import CBC, GCM
+      _rfc7518/jwe_encs.py:57  cipher = Cipher(AES(ekey), CBC(iv))
+      _rfc7518/jwe_encs.py:72  cipher = Cipher(AES(dkey), CBC(iv))
+  ECDH key exchange (key-agree)  [quantum-vulnerable]  - 2 places
+      why: Strong today, but broken by Shor's algorithm; recorded traffic can be decrypted later.
+      fix: Move to hybrid key exchange: X25519 + ML-KEM.
+      _rfc7518/ec_key.py:5    from cryptography.hazmat.primitives.asymmetric.ec import (
+      _rfc7518/ec_key.py:147  return self.private_key.exchange(ECDH(), pubkey)
+  Ed25519 (signature)  [quantum-vulnerable]  - 17 places
+      why: Excellent classical signature, but Shor's algorithm breaks it.
+      fix: Pair it with ML-DSA in a hybrid signature, then move to ML-DSA.
+      _rfc8037/jws_eddsa.py:3   from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed255...
+      _rfc8037/jws_eddsa.py:18  if not isinstance(op_key, (Ed25519PrivateKey, Ed448PrivateKey)):
+      _rfc8037/jws_eddsa.py:24  if not isinstance(op_key, (Ed25519PublicKey, Ed448PublicKey)):
+      _rfc8037/okp_key.py:6     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed255...
+      _rfc8037/okp_key.py:26    PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey ...
+      _rfc8037/okp_key.py:27    PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519Private...
+      _rfc8037/okp_key.py:37    "Ed25519": Ed25519PublicKey,
+      _rfc8037/okp_key.py:43    "Ed25519": Ed25519PrivateKey,
+      _rfc8037/okp_key.py:54    PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519Privat...
+      _rfc8037/okp_key.py:61    Ed25519PublicKey,
+      _rfc8037/okp_key.py:62    Ed25519PrivateKey,
+      _rfc8037/okp_key.py:177   Ed25519PrivateKey,
+      _rfc8037/okp_key.py:181   Ed25519PublicKey,
+      _rfc8037/okp_key.py:309   if isinstance(key, (Ed25519PublicKey, Ed25519PrivateKey)):
+      _rfc9864/jws_eddsa.py:5   from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed255...
+      _rfc9864/jws_eddsa.py:26  op_key = cast(Ed25519PrivateKey | Ed448PrivateKey, key.get_op_key("...
+      _rfc9864/jws_eddsa.py:30  op_key = cast(Ed25519PublicKey | Ed448PublicKey, key.get_op_key("ve...
+  Ed448 (signature)  [quantum-vulnerable]  - 17 places
+      why: Strong classical signature, but Shor's algorithm breaks it.
+      fix: Pair it with ML-DSA in a hybrid signature, then move to ML-DSA.
+      _rfc8037/jws_eddsa.py:2   from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448Pr...
+      _rfc8037/jws_eddsa.py:18  if not isinstance(op_key, (Ed25519PrivateKey, Ed448PrivateKey)):
+      _rfc8037/jws_eddsa.py:24  if not isinstance(op_key, (Ed25519PublicKey, Ed448PublicKey)):
+      _rfc8037/okp_key.py:5     from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448Pr...
+      _rfc8037/okp_key.py:26    PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey ...
+      _rfc8037/okp_key.py:27    PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519Private...
+      _rfc8037/okp_key.py:38    "Ed448": Ed448PublicKey,
+      _rfc8037/okp_key.py:44    "Ed448": Ed448PrivateKey,
+      _rfc8037/okp_key.py:54    PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519Privat...
+      _rfc8037/okp_key.py:63    Ed448PublicKey,
+      _rfc8037/okp_key.py:64    Ed448PrivateKey,
+      _rfc8037/okp_key.py:178   Ed448PrivateKey,
+      _rfc8037/okp_key.py:182   Ed448PublicKey,
+      _rfc8037/okp_key.py:311   elif isinstance(key, (Ed448PublicKey, Ed448PrivateKey)):
+      _rfc9864/jws_eddsa.py:4   from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448Pr...
+      _rfc9864/jws_eddsa.py:26  op_key = cast(Ed25519PrivateKey | Ed448PrivateKey, key.get_op_key("...
+      _rfc9864/jws_eddsa.py:30  op_key = cast(Ed25519PublicKey | Ed448PublicKey, key.get_op_key("ve...
+  Elliptic-curve keys (ECDSA) (signature)  [quantum-vulnerable]  - 31 places
+      why: Strong today, but Shor's algorithm breaks elliptic curves too.
+      fix: Plan a move to ML-DSA, usually as a hybrid first.
+      _rfc7518/ec_key.py:5      from cryptography.hazmat.primitives.asymmetric.ec import (
+      _rfc7518/ec_key.py:41     _cryptography_key_types = (EllipticCurvePrivateKey, EllipticCurvePu...
+      _rfc7518/ec_key.py:43     _dss_curves: dict[str, type[EllipticCurve]] = {}
+      _rfc7518/ec_key.py:47     def register_curve(cls, name: str, curve: type[EllipticCurve]) -> N...
+      _rfc7518/ec_key.py:52     def generate_private_key(cls, name: str) -> EllipticCurvePrivateKey:
+      _rfc7518/ec_key.py:57     return generate_private_key(curve=curve)
+      _rfc7518/ec_key.py:60     def import_private_key(cls, obj: ECDictKey) -> EllipticCurvePrivate...
+      _rfc7518/ec_key.py:65     public_numbers = EllipticCurvePublicNumbers(
+      _rfc7518/ec_key.py:71     private_numbers = EllipticCurvePrivateNumbers(d, public_numbers)
+      _rfc7518/ec_key.py:75     def export_private_key(cls, key: EllipticCurvePrivateKey) -> ECDict...
+      _rfc7518/ec_key.py:86     def import_public_key(cls, obj: ECDictKey) -> EllipticCurvePublicKey:
+      _rfc7518/ec_key.py:91     public_numbers = EllipticCurvePublicNumbers(
+      _rfc7518/ec_key.py:99     def export_public_key(cls, key: EllipticCurvePublicKey) -> ECDictKey:
+      _rfc7518/ec_key.py:111    ECBinding.register_curve("P-256", SECP256R1)
+      _rfc7518/ec_key.py:112    ECBinding.register_curve("P-384", SECP384R1)
+      _rfc7518/ec_key.py:113    ECBinding.register_curve("P-521", SECP521R1)
+      _rfc7518/ec_key.py:116    class ECKey(CurveKey[EllipticCurvePrivateKey, EllipticCurvePublicKe...
+      _rfc7518/ec_key.py:130    return isinstance(self.raw_value, EllipticCurvePrivateKey)
+      _rfc7518/ec_key.py:133    def public_key(self) -> EllipticCurvePublicKey:
+      _rfc7518/ec_key.py:134    if isinstance(self.raw_value, EllipticCurvePrivateKey):
+      _rfc7518/ec_key.py:139    def private_key(self) -> EllipticCurvePrivateKey | None:
+      _rfc7518/ec_key.py:140    if isinstance(self.raw_value, EllipticCurvePrivateKey):
+      _rfc7518/ec_key.py:161    value: AnyKey | EllipticCurvePrivateKey | EllipticCurvePublicKey,
+      _rfc7518/ec_key.py:166    if isinstance(value, (EllipticCurvePrivateKey, EllipticCurvePublicK...
+      _rfc7518/ec_key.py:252    raw_key = derive_private_key(d, curve)
+      _rfc7518/ec_key.py:261    raw_key: EllipticCurvePrivateKey,
+      _rfc7518/jws_algs.py:20   from cryptography.hazmat.primitives.asymmetric.ec import ECDSA
+      _rfc7518/jws_algs.py:177  der_sig = op_key.sign(msg, ECDSA(self.hash_alg()))
+      _rfc7518/jws_algs.py:195  op_key.verify(der_sig, msg, ECDSA(self.hash_alg()))
+      _rfc8812/__init__.py:1    from cryptography.hazmat.primitives.asymmetric.ec import SECP256K1
+      _rfc8812/__init__.py:11   ECKey.binding.register_curve("secp256k1", SECP256K1)
+  PBKDF2 (low or unknown iteration count) (kdf)  - 3 places
+      why: Only as strong as its iteration count. Below 600,000 (OWASP's minimum for SHA-256) it's
+           cheap to brute-force with GPUs. If no count is shown, the scanner couldn't read it, so
+           check it by hand.
+      fix: Raise iterations to 600,000 or more, or switch to Argon2id or scrypt.
+      _rfc7518/ec_key.py:242    pbkdf2 = PBKDF2HMAC(
+      _rfc7518/jwe_algs.py:264  kdf = PBKDF2HMAC(
+      _rfc8037/okp_key.py:295   pbkdf2 = PBKDF2HMAC(
+  RSA (pke)  [quantum-vulnerable]  - 24 places
+      why: Safe against today's computers at 2048+ bits, but Shor's algorithm on a quantum computer
+           breaks it. Data encrypted today can be recorded and decrypted later (harvest now, decrypt
+           later).
+      fix: Plan a move to ML-KEM (encryption/key exchange) or ML-DSA (signatures), usually as a
+           hybrid first.
+      _rfc7518/rsa_key.py:5    from cryptography.hazmat.primitives.asymmetric.rsa import (
+      _rfc7518/rsa_key.py:39   _cryptography_key_types = (RSAPrivateKey, RSAPublicKey)
+      _rfc7518/rsa_key.py:42   def generate_private_key(size: int) -> RSAPrivateKey:
+      _rfc7518/rsa_key.py:43   return generate_private_key(public_exponent=65537, key_size=size)
+      _rfc7518/rsa_key.py:46   def import_private_key(cls, obj: RSADictKey) -> RSAPrivateKey:
+      _rfc7518/rsa_key.py:51   public_numbers = RSAPublicNumbers(base64_to_int(obj["e"]), base64_t...
+      _rfc7518/rsa_key.py:54   numbers = RSAPrivateNumbers(
+      _rfc7518/rsa_key.py:65   p, q = rsa_recover_prime_factors(public_numbers.n, d, public_number...
+      _rfc7518/rsa_key.py:66   numbers = RSAPrivateNumbers(
+      _rfc7518/rsa_key.py:70   dmp1=rsa_crt_dmp1(d, p),
+      _rfc7518/rsa_key.py:71   dmq1=rsa_crt_dmq1(d, q),
+      _rfc7518/rsa_key.py:72   iqmp=rsa_crt_iqmp(p, q),
+      _rfc7518/rsa_key.py:79   def export_private_key(cls, key: RSAPrivateKey) -> RSADictKey:
+      _rfc7518/rsa_key.py:93   def import_public_key(cls, obj: RSADictKey) -> RSAPublicKey:
+      _rfc7518/rsa_key.py:94   numbers = RSAPublicNumbers(base64_to_int(obj["e"]), base64_to_int(o...
+      _rfc7518/rsa_key.py:98   def export_public_key(cls, key: RSAPublicKey) -> dict[str, str]:
+      _rfc7518/rsa_key.py:103  class RSAKey(AsymmetricKey[RSAPrivateKey, RSAPublicKey]):
+      _rfc7518/rsa_key.py:122  return isinstance(self.raw_value, RSAPrivateKey)
+      _rfc7518/rsa_key.py:125  def public_key(self) -> RSAPublicKey:
+      _rfc7518/rsa_key.py:126  if isinstance(self.raw_value, RSAPrivateKey):
+      _rfc7518/rsa_key.py:131  def private_key(self) -> RSAPrivateKey | None:
+      _rfc7518/rsa_key.py:132  if isinstance(self.raw_value, RSAPrivateKey):
+      _rfc7518/rsa_key.py:139  value: AnyKey | RSAPrivateKey | RSAPublicKey,
+      _rfc7518/rsa_key.py:144  if isinstance(value, (RSAPrivateKey, RSAPublicKey)):
+  X25519 (key-agree)  [quantum-vulnerable]  - 13 places
+      why: Excellent classical key exchange, but Shor's algorithm breaks it; recorded traffic can be
+           decrypted later.
+      fix: Pair it with ML-KEM in a hybrid (like TLS's X25519MLKEM768).
+      _rfc8037/okp_key.py:8    from cryptography.hazmat.primitives.asymmetric.x25519 import X25519...
+      _rfc8037/okp_key.py:26   PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey ...
+      _rfc8037/okp_key.py:27   PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519Private...
+      _rfc8037/okp_key.py:39   "X25519": X25519PublicKey,
+      _rfc8037/okp_key.py:45   "X25519": X25519PrivateKey,
+      _rfc8037/okp_key.py:54   PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519Privat...
+      _rfc8037/okp_key.py:65   X25519PublicKey,
+      _rfc8037/okp_key.py:66   X25519PrivateKey,
+      _rfc8037/okp_key.py:137  pubkey = cast(X25519PublicKey | X448PublicKey, key.get_op_key("deri...
+      _rfc8037/okp_key.py:140  if isinstance(self.private_key, X25519PrivateKey) and isinstance(pu...
+      _rfc8037/okp_key.py:179  X25519PrivateKey,
+      _rfc8037/okp_key.py:183  X25519PublicKey,
+      _rfc8037/okp_key.py:313  elif isinstance(key, (X25519PublicKey, X25519PrivateKey)):
+  X448 (key-agree)  [quantum-vulnerable]  - 13 places
+      why: Strong classical key exchange, but Shor's algorithm breaks it.
+      fix: Pair it with ML-KEM in a hybrid.
+      _rfc8037/okp_key.py:7    from cryptography.hazmat.primitives.asymmetric.x448 import X448Priv...
+      _rfc8037/okp_key.py:26   PublicOKPKey = Ed25519PublicKey | Ed448PublicKey | X25519PublicKey ...
+      _rfc8037/okp_key.py:27   PrivateOKPKey = Ed25519PrivateKey | Ed448PrivateKey | X25519Private...
+      _rfc8037/okp_key.py:40   "X448": X448PublicKey,
+      _rfc8037/okp_key.py:46   "X448": X448PrivateKey,
+      _rfc8037/okp_key.py:54   PrivateKeyTypes = (Ed25519PrivateKey, Ed448PrivateKey, X25519Privat...
+      _rfc8037/okp_key.py:67   X448PublicKey,
+      _rfc8037/okp_key.py:68   X448PrivateKey,
+      _rfc8037/okp_key.py:137  pubkey = cast(X25519PublicKey | X448PublicKey, key.get_op_key("deri...
+      _rfc8037/okp_key.py:142  elif isinstance(self.private_key, X448PrivateKey) and isinstance(pu...
+      _rfc8037/okp_key.py:180  X448PrivateKey,
+      _rfc8037/okp_key.py:184  X448PublicKey,
+      _rfc8037/okp_key.py:315  elif isinstance(key, (X448PublicKey, X448PrivateKey)):
+
+CURRENT - fine today
+  AES (block-cipher)  - 10 places
+      why: The standard block cipher. Grover's algorithm halves key strength, so AES-256 stays very
+           safe. Pair it with an authenticated mode such as GCM.
+      _rfc7518/jwe_algs.py:8    from cryptography.hazmat.primitives.ciphers.algorithms import AES
+      _rfc7518/jwe_algs.py:153  cipher = Cipher(AES(op_key), GCM(iv))
+      _rfc7518/jwe_algs.py:174  cipher = Cipher(AES(op_key), GCM(iv, tag))
+      _rfc7518/jwe_encs.py:16   from cryptography.hazmat.primitives.ciphers.algorithms import AES
+      _rfc7518/jwe_encs.py:54   pad = PKCS7(AES.block_size).padder()
+      _rfc7518/jwe_encs.py:57   cipher = Cipher(AES(ekey), CBC(iv))
+      _rfc7518/jwe_encs.py:72   cipher = Cipher(AES(dkey), CBC(iv))
+      _rfc7518/jwe_encs.py:75   unpad = PKCS7(AES.block_size).unpadder()
+      _rfc7518/jwe_encs.py:93   cipher = Cipher(AES(cek), GCM(iv))
+      _rfc7518/jwe_encs.py:101  cipher = Cipher(AES(cek), GCM(iv, tag))
+  AES-GCM (ae)  - 6 places
+      why: Authenticated encryption: keeps data secret and detects tampering. Never reuse a nonce
+           with the same key.
+      _rfc7518/jwe_algs.py:9    from cryptography.hazmat.primitives.ciphers.modes import GCM
+      _rfc7518/jwe_algs.py:153  cipher = Cipher(AES(op_key), GCM(iv))
+      _rfc7518/jwe_algs.py:174  cipher = Cipher(AES(op_key), GCM(iv, tag))
+      _rfc7518/jwe_encs.py:17   from cryptography.hazmat.primitives.ciphers.modes import CBC, GCM
+      _rfc7518/jwe_encs.py:93   cipher = Cipher(AES(cek), GCM(iv))
+      _rfc7518/jwe_encs.py:101  cipher = Cipher(AES(cek), GCM(iv, tag))
+  ChaCha20-Poly1305 (ae)  - 3 places
+      why: Authenticated encryption that's fast even without AES hardware support.
+      drafts/jwe_chacha20.py:1   from Crypto.Cipher import ChaCha20_Poly1305
+      drafts/jwe_chacha20.py:21  chacha = ChaCha20_Poly1305.new(key=cek, nonce=iv)
+      drafts/jwe_chacha20.py:28  chacha = ChaCha20_Poly1305.new(key=cek, nonce=iv)
+  HKDF (kdf)  - 4 places
+      why: Turns a shared secret into one or more strong keys.
+      _rfc7518/ec_key.py:18    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+      _rfc7518/ec_key.py:234   hkdf = HKDF(
+      _rfc8037/okp_key.py:9    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+      _rfc8037/okp_key.py:287  hkdf = HKDF(
+  HMAC (mac)  - 3 places
+      why: Keyed fingerprint that proves a message wasn't changed. Current when built on SHA-256 or
+           stronger.
+      _rfc7518/jwe_encs.py:46  d = hmac.new(key, msg, self.hash_alg).digest()
+      _rfc7518/jws_algs.py:85  return hmac.new(op_key, msg, self.hash_alg).digest()
+      _rfc7518/jws_algs.py:91  v_sig = hmac.new(op_key, msg, self.hash_alg).digest()
+  ML-DSA (FIPS 204) (signature)  - 13 places
+      why: NIST's main post-quantum signature standard.
+      _rfc9964/akp_key.py:21   from cryptography.hazmat.primitives.asymmetric.mldsa import (
+      _rfc9964/akp_key.py:59   return {"ML-DSA-44": MLDSA44PrivateKey, "ML-DSA-65": MLDSA65Private...
+      _rfc9964/akp_key.py:64   return {"ML-DSA-44": MLDSA44PublicKey, "ML-DSA-65": MLDSA65PublicKe...
+      _rfc9964/akp_key.py:76   if isinstance(key, (MLDSA44PrivateKey, MLDSA44PublicKey)):
+      _rfc9964/akp_key.py:78   if isinstance(key, (MLDSA65PrivateKey, MLDSA65PublicKey)):
+      _rfc9964/akp_key.py:80   if isinstance(key, (MLDSA87PrivateKey, MLDSA87PublicKey)):
+      _rfc9964/akp_key.py:86   return HAS_MLDSA and isinstance(key, (MLDSA44PrivateKey, MLDSA65Pri...
+      _rfc9964/akp_key.py:99   MLDSA44PrivateKey,
+      _rfc9964/akp_key.py:100  MLDSA44PublicKey,
+      _rfc9964/akp_key.py:101  MLDSA65PrivateKey,
+      _rfc9964/akp_key.py:102  MLDSA65PublicKey,
+      _rfc9964/akp_key.py:103  MLDSA87PrivateKey,
+      _rfc9964/akp_key.py:104  MLDSA87PublicKey,
+  OS secure random (CSPRNG) (drbg)  - 11 places
+      why: Unpredictable randomness from the operating system, suitable for keys, tokens and nonces.
+      _rfc7516/message.py:1     import secrets
+      _rfc7516/message.py:141   cek = secrets.token_bytes(enc.cek_size // 8)
+      _rfc7516/message.py:216   cek = secrets.token_bytes(enc.cek_size // 8)
+      _rfc7516/models.py:1      import secrets
+      _rfc7516/models.py:199    return secrets.token_bytes(self.cek_size // 8)
+      _rfc7516/models.py:202    return secrets.token_bytes(self.iv_size // 8)
+      _rfc7518/jwe_algs.py:1    import secrets
+      _rfc7518/jwe_algs.py:151  iv = secrets.token_bytes(iv_size // 8)
+      _rfc7518/jwe_algs.py:275  p2s = secrets.token_bytes(16)
+      _rfc7518/oct_key.py:1     import secrets
+      _rfc7518/oct_key.py:125   raw_key = secrets.token_bytes(key_size // 8)
+  SHA-256 (hash)  - 7 places
+      why: Standard, well-studied hash. Grover's algorithm only halves its strength, which still
+           leaves plenty.
+      _rfc7518/derive_key.py:39  algorithm=hashes.SHA256(),
+      _rfc7518/ec_key.py:229     algorithm = hashes.SHA256()
+      _rfc7518/jwe_algs.py:329   padding.OAEP(padding.MGF1(hashes.SHA256()), hashes.SHA256(), None),
+      _rfc7518/jws_algs.py:54    SHA256 = hashlib.sha256
+      _rfc7518/jws_algs.py:98    SHA256 = hashes.SHA256
+      _rfc7518/jws_algs.py:158   SHA256 = hashes.SHA256
+      _rfc8037/okp_key.py:282    algorithm = hashes.SHA256()
+  SHA-384 (hash)  - 3 places
+      why: SHA-2 family hash with a large safety margin, including against quantum attacks.
+      _rfc7518/jws_algs.py:55   SHA384 = hashlib.sha384
+      _rfc7518/jws_algs.py:99   SHA384 = hashes.SHA384
+      _rfc7518/jws_algs.py:159  SHA384 = hashes.SHA384
+  SHA-512 (hash)  - 3 places
+      why: SHA-2 family hash with a large safety margin, including against quantum attacks.
+      _rfc7518/jws_algs.py:56   SHA512 = hashlib.sha512
+      _rfc7518/jws_algs.py:100  SHA512 = hashes.SHA512
+      _rfc7518/jws_algs.py:160  SHA512 = hashes.SHA512
+
+Quantum readiness
+  ECDH key exchange: no ML-KEM (FIPS 203) found yet. Plan a move to it, usually as a hybrid first.
+  Ed25519: ML-DSA (FIPS 204) is also used (_rfc9964/akp_key.py). Possibly a hybrid: check that the
+    two are combined.
+  Ed448: ML-DSA (FIPS 204) is also used (_rfc9964/akp_key.py). Possibly a hybrid: check that the two
+    are combined.
+  Elliptic-curve keys (ECDSA): ML-DSA (FIPS 204) is also used (_rfc9964/akp_key.py). Possibly a
+    hybrid: check that the two are combined.
+  RSA: no ML-KEM (FIPS 203) found yet. Plan a move to it, usually as a hybrid first.
+  X25519: no ML-KEM (FIPS 203) found yet. Plan a move to it, usually as a hybrid first.
+  X448: no ML-KEM (FIPS 203) found yet. Plan a move to it, usually as a hybrid first.
+
+Summary: BROKEN 2 algorithms (2 places) | LEGACY 9 algorithms (123 places), 7 quantum-vulnerable | CURRENT 10 algorithms (63 places)
+
+Wrote CBOM (21 cryptographic assets, CycloneDX 1.6) to joserfc-after.cbom.json

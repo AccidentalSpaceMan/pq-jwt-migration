@@ -1,0 +1,13 @@
+Crypto inventory changes: demo-before.cbom.json -> demo-phase3.cbom.json
+  old: pqjwt, scanned 2026-11-29T00:34:53Z, 2 file(s)
+  new: pqjwt, scanned 2026-12-06T07:45:35Z, 2 file(s)
+
+Better - BROKEN / LEGACY crypto removed or shrinking
+  - Elliptic-curve keys (ECDSA) (LEGACY) [quantum-vulnerable]  gone (was 2 places)
+
+Other changes (CURRENT crypto, certificates, moved code)
+  + ML-DSA (FIPS 204) (CURRENT)  new: 2 places
+      in: service.py
+
+Summary: BROKEN 0 -> 0 algorithms (0 -> 0 places) | LEGACY 1 -> 0 algorithms (2 -> 0 places) | CURRENT 0 -> 1 algorithm (0 -> 2 places) | quantum-vulnerable 2 -> 0 places
+Verdict: BETTER (0 things worse, 1 thing better)

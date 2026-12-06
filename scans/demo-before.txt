@@ -1,4 +1,4 @@
-Crypto inventory: C:/Users/thoma/OneDrive/Desktop/Cyber Project 4/pq-jwt-migration/pqjwt
+Crypto inventory: pq-jwt-migration/pqjwt
 2 file(s) scanned (2 Python), 2 finding(s)
 
 LEGACY - works today, plan a migration
@@ -14,4 +14,4 @@ Quantum readiness
 
 Summary: BROKEN 0 algorithms (0 places) | LEGACY 1 algorithm (2 places), 1 quantum-vulnerable | CURRENT 0 algorithms (0 places)
 
-Wrote CBOM (1 cryptographic assets, CycloneDX 1.6) to C:/Users/thoma/OneDrive/Desktop/Cyber Project 4/pq-jwt-migration/scans/demo-before.cbom.json
+Wrote CBOM (1 cryptographic assets, CycloneDX 1.6) to demo-before.cbom.json

@@ -1,4 +1,4 @@
-Crypto inventory: C:/Users/thoma/OneDrive/Desktop/Cyber Project 4/joserfc/src/joserfc
+Crypto inventory: joserfc/src/joserfc
 55 file(s) scanned (55 Python), 175 finding(s)
 
 BROKEN - fix now
@@ -257,4 +257,4 @@ Quantum readiness
 
 Summary: BROKEN 2 algorithms (2 places) | LEGACY 9 algorithms (123 places), 7 quantum-vulnerable | CURRENT 9 algorithms (50 places)
 
-Wrote CBOM (20 cryptographic assets, CycloneDX 1.6) to C:/Users/thoma/OneDrive/Desktop/Cyber Project 4/pq-jwt-migration/scans/joserfc-before.cbom.json
+Wrote CBOM (20 cryptographic assets, CycloneDX 1.6) to joserfc-before.cbom.json

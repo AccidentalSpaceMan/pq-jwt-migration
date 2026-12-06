@@ -1,0 +1,24 @@
+Crypto inventory: pq-jwt-migration/pqjwt
+3 file(s) scanned (3 Python), 5 finding(s)
+
+LEGACY - works today, plan a migration
+  Elliptic-curve keys (ECDSA) (signature)  [quantum-vulnerable]  - 3 places
+      why: Strong today, but Shor's algorithm breaks elliptic curves too.
+      fix: Plan a move to ML-DSA, usually as a hybrid first.
+      legacy.py:8   from joserfc.jwk import ECKey
+      legacy.py:11  def generate_classical_key() -> ECKey:
+      legacy.py:13  return ECKey.generate_key("P-256", parameters={"kid": "es256-1"})
+
+CURRENT - fine today
+  ML-DSA (FIPS 204) (signature)  - 2 places
+      why: NIST's main post-quantum signature standard.
+      service.py:33  from joserfc.jwk import AKPKey, Key, KeySet
+      service.py:82  self.keys[self.pq_alg] = AKPKey.generate_key(self.pq_alg, parameter...
+
+Quantum readiness
+  Elliptic-curve keys (ECDSA): ML-DSA (FIPS 204) is also used (service.py). Possibly a hybrid: check
+    that the two are combined.
+
+Summary: BROKEN 0 algorithms (0 places) | LEGACY 1 algorithm (3 places), 1 quantum-vulnerable | CURRENT 1 algorithm (2 places)
+
+Wrote CBOM (2 cryptographic assets, CycloneDX 1.6) to demo-after.cbom.json
