@@ -59,8 +59,10 @@ Two attacks come with any migration, and the tests cover both:
 - **Downgrade at a PQ gate.** Someone presents an old ES256 token to a phase-3 gate. The gate only allows
   `ML-DSA-44`, so joserfc refuses it before checking the signature.
 
-All the classical code lives in `pqjwt/legacy.py`. A phase-3 deployment deletes that file, and the scanner then
-shows ECDSA gone.
+All the classical code the service uses lives in `pqjwt/legacy.py`. A phase-3 deployment deletes that file, and the
+scanner then shows ECDSA gone. (The benchmark, `pqjwt/bench.py`, uses classical keys on purpose so it can compare
+them. It's a measuring tool, not part of the service, so the phase-3 scan leaves it out too. CI caught it the first
+time it was added, which is exactly what the check is for.)
 
 ## What it costs
 

@@ -65,9 +65,10 @@ jobs:
         run: cryptoinv scan pqjwt --rules scans/jose-rules.json --no-color --fail-on broken
 
       # Phase 3 deletes legacy.py. Without it there must be no LEGACY (classical) crypto left.
+      # bench.py is a measuring tool that compares against ES256/Ed25519/RSA on purpose; it is not deployed.
       - name: Phase-3 deployment has nothing LEGACY or BROKEN
         run: |
-          cryptoinv scan pqjwt --exclude legacy.py --rules scans/jose-rules.json --no-color --fail-on legacy --cbom phase3.cbom.json
+          cryptoinv scan pqjwt --exclude legacy.py --exclude bench.py --rules scans/jose-rules.json --no-color --fail-on legacy --cbom phase3.cbom.json
           grep -q '"ML-DSA' phase3.cbom.json && echo "ML-DSA found in the CBOM"
 
       - name: Diff against the committed ES256 baseline
