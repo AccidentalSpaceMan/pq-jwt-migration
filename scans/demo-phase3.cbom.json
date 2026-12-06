@@ -1,0 +1,89 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:0df7a048-b716-4503-a375-011c86f0bd92",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T07:45:35Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "crypto-inventory-scanner",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "application",
+      "name": "pqjwt"
+    },
+    "properties": [
+      {
+        "name": "cryptoinv:rulesVersion",
+        "value": "2026.11.1"
+      },
+      {
+        "name": "cryptoinv:filesScanned",
+        "value": "2"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:MLDSA",
+      "name": "ML-DSA (FIPS 204)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "service.py",
+            "line": 33,
+            "symbol": "joserfc.jwk.AKPKey",
+            "additionalContext": "from joserfc.jwk import AKPKey, Key, KeySet"
+          },
+          {
+            "location": "service.py",
+            "line": 82,
+            "symbol": "joserfc.jwk.AKPKey.generate_key",
+            "additionalContext": "self.keys[self.pq_alg] = AKPKey.generate_key(self.pq_alg, parameters={\"kid\": kid})  # type: ignore[arg-type]"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "MLDSA"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "NIST's main post-quantum signature standard."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application",
+      "dependsOn": [
+        "crypto:MLDSA"
+      ]
+    }
+  ]
+}

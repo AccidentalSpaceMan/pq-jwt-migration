@@ -1,0 +1,10 @@
+Crypto inventory changes: joserfc-before.cbom.json -> joserfc-after.cbom.json
+  old: joserfc, scanned 2026-11-29T00:23:29Z, 55 file(s)
+  new: joserfc, scanned 2026-12-06T07:45:31Z, 58 file(s)
+
+Other changes (CURRENT crypto, certificates, moved code)
+  + ML-DSA (FIPS 204) (CURRENT)  new: 13 places
+      in: _rfc9964/akp_key.py
+
+Summary: BROKEN 2 -> 2 algorithms (2 -> 2 places) | LEGACY 9 -> 9 algorithms (123 -> 123 places) | CURRENT 9 -> 10 algorithms (50 -> 63 places) | quantum-vulnerable 117 -> 117 places
+Verdict: SAME RISK (0 things worse, 0 things better)

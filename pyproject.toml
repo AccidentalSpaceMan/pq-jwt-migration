@@ -10,8 +10,14 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "AccidentalSpaceMan" }]
 requires-python = ">=3.11"
-# Milestone 3 pins this to the ML-DSA commit of github.com/AccidentalSpaceMan/joserfc.
-dependencies = ["joserfc>=1.8", "cryptography>=50"]
+# joserfc with RFC 9964 (ML-DSA) support: the merge commit of our fork's Milestone 2.
+dependencies = [
+    "joserfc @ git+https://github.com/AccidentalSpaceMan/joserfc@677bb4afae22098b587c0e791c5eaaa72ced3877",
+    "cryptography>=50",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
 
 [tool.setuptools]
 packages = ["pqjwt"]

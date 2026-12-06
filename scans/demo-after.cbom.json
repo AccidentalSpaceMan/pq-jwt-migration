@@ -1,0 +1,150 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1b9213fa-a356-41f0-b252-5b19911c8206",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T07:45:33Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "crypto-inventory-scanner",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "application",
+      "name": "pqjwt"
+    },
+    "properties": [
+      {
+        "name": "cryptoinv:rulesVersion",
+        "value": "2026.11.1"
+      },
+      {
+        "name": "cryptoinv:filesScanned",
+        "value": "3"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:ECC",
+      "name": "Elliptic-curve keys (ECDSA)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "legacy.py",
+            "line": 8,
+            "symbol": "joserfc.jwk.ECKey",
+            "additionalContext": "from joserfc.jwk import ECKey"
+          },
+          {
+            "location": "legacy.py",
+            "line": 11,
+            "symbol": "joserfc.jwk.ECKey",
+            "additionalContext": "def generate_classical_key() -> ECKey:"
+          },
+          {
+            "location": "legacy.py",
+            "line": 13,
+            "symbol": "joserfc.jwk.ECKey.generate_key",
+            "additionalContext": "return ECKey.generate_key(\"P-256\", parameters={\"kid\": \"es256-1\"})"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "ECC"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "LEGACY"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "Strong today, but Shor's algorithm breaks elliptic curves too."
+        },
+        {
+          "name": "cryptoinv:fix",
+          "value": "Plan a move to ML-DSA, usually as a hybrid first."
+        },
+        {
+          "name": "cryptoinv:postQuantumReplacement",
+          "value": "MLDSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:MLDSA",
+      "name": "ML-DSA (FIPS 204)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "service.py",
+            "line": 33,
+            "symbol": "joserfc.jwk.AKPKey",
+            "additionalContext": "from joserfc.jwk import AKPKey, Key, KeySet"
+          },
+          {
+            "location": "service.py",
+            "line": 82,
+            "symbol": "joserfc.jwk.AKPKey.generate_key",
+            "additionalContext": "self.keys[self.pq_alg] = AKPKey.generate_key(self.pq_alg, parameters={\"kid\": kid})  # type: ignore[arg-type]"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptoinv:id",
+          "value": "MLDSA"
+        },
+        {
+          "name": "cryptoinv:grade",
+          "value": "CURRENT"
+        },
+        {
+          "name": "cryptoinv:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cryptoinv:why",
+          "value": "NIST's main post-quantum signature standard."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application",
+      "dependsOn": [
+        "crypto:ECC",
+        "crypto:MLDSA"
+      ]
+    }
+  ]
+}

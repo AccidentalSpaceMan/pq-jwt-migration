@@ -1,0 +1,15 @@
+Crypto inventory: pq-jwt-migration/pqjwt
+2 file(s) scanned (2 Python), 2 finding(s)
+
+CURRENT - fine today
+  ML-DSA (FIPS 204) (signature)  - 2 places
+      why: NIST's main post-quantum signature standard.
+      service.py:33  from joserfc.jwk import AKPKey, Key, KeySet
+      service.py:82  self.keys[self.pq_alg] = AKPKey.generate_key(self.pq_alg, parameter...
+
+Quantum readiness
+  No quantum-vulnerable public-key crypto found.
+
+Summary: BROKEN 0 algorithms (0 places) | LEGACY 0 algorithms (0 places) | CURRENT 1 algorithm (2 places)
+
+Wrote CBOM (1 cryptographic assets, CycloneDX 1.6) to demo-phase3.cbom.json
