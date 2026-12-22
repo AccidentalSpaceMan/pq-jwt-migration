@@ -10,9 +10,9 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "AccidentalSpaceMan" }]
 requires-python = ">=3.11"
-# joserfc with RFC 9964 (ML-DSA) support: the merge commit of our fork's Milestone 2.
+# joserfc with RFC 9964 (ML-DSA) support: the merge commit of our fork's PR #3.
 dependencies = [
-    "joserfc @ git+https://github.com/AccidentalSpaceMan/joserfc@677bb4afae22098b587c0e791c5eaaa72ced3877",
+    "joserfc @ git+https://github.com/AccidentalSpaceMan/joserfc@9d2ca60523e95ff596813cb041c4754d21a88799",
     "cryptography>=50",
 ]
 

@@ -16,13 +16,13 @@ quantum-vulnerable crypto, and this project fixes some of it in real code and us
 
 - **The library.** [joserfc](https://github.com/authlib/joserfc) is a widely used Python library for JSON Web Tokens.
   It had no post-quantum signatures, so [our fork](https://github.com/AccidentalSpaceMan/joserfc) adds them, following
-  **RFC 9964** (ML-DSA for JOSE, May 2026). That's two small PRs with 37 new tests. They're checked against the RFC's
+  **RFC 9964** (ML-DSA for JOSE, May 2026). That's three small PRs with 41 new tests. They're checked against the RFC's
   own examples and against OpenSSL.
 - **The service.** `pqjwt/` is a small token issuer (`AuthServer`) and checker (`ResourceServer`). It migrates from
   ES256 to ML-DSA-44 in three phases, and two attacks that a migration invites are both blocked.
 - **The cost.** An ML-DSA-44 token is **more than 11 times bigger** (3,446 bytes against 299 bytes) and takes about
-  **12 times longer to sign**. Checking a token costs about the same as before. ML-DSA-65 and -87 tokens no longer
-  fit in a browser cookie.
+  **12 times longer to sign**. Checking a token takes about a third longer (117 µs against 85 µs). ML-DSA-65 and -87
+  tokens no longer fit in a browser cookie.
 - **The proof.** Before the migration, `cryptoinv` found ECDSA in 2 places. After phase 3 it finds none, and the
   verdict is **BETTER**. CI re-checks this on every push.
 
@@ -90,7 +90,8 @@ What this means in practice:
   ML-DSA-44 fits a cookie. ML-DSA-65 and -87 don't, and many proxies cap headers at 8 KB in total. That's why this
   project uses ML-DSA-44 (NIST security category 2) for short-lived tokens.
 - **Speed is fine.** Signing is slower (half a millisecond), but it happens once per login. Checking, which happens on
-  every request, costs about the same as ES256. RSA keys take 40 ms to generate, so ML-DSA is far quicker there.
+  every request, takes 117 µs against 85 µs for ES256: about a third longer, but still tiny next to a network call. RSA
+  keys take 40 ms to generate, so ML-DSA is far quicker there.
 - **The public key set (JWKS) grows** from 189 bytes to 1.9 KB. Gates download it rarely and cache it.
 
 Run it yourself with `python -m pqjwt bench` (or `--quick`). Results land in
@@ -124,18 +125,22 @@ Two lessons from reading these reports carefully, explained in full in [`scans/R
 
 ## What changed in joserfc
 
-The fork's two PRs, [AccidentalSpaceMan/joserfc#1](https://github.com/AccidentalSpaceMan/joserfc/pull/1) and
-[AccidentalSpaceMan/joserfc#2](https://github.com/AccidentalSpaceMan/joserfc/pull/2):
+The fork's three PRs, [AccidentalSpaceMan/joserfc#1](https://github.com/AccidentalSpaceMan/joserfc/pull/1),
+[AccidentalSpaceMan/joserfc#2](https://github.com/AccidentalSpaceMan/joserfc/pull/2) and
+[AccidentalSpaceMan/joserfc#3](https://github.com/AccidentalSpaceMan/joserfc/pull/3):
 
 - **`AKPKey`**, the new "Algorithm Key Pair" JWK type from RFC 9964. The private key is stored only as its 32-byte
   seed, every key is tied to one algorithm, and mismatches are rejected.
 - **`ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87`** as JWS algorithms. The primitives come from `cryptography` (OpenSSL),
   so nothing is hand-rolled.
-- **A limit that had to move.** joserfc refused any signature over 1,024 bytes, a sensible guard against oversized
-  input when the largest signature was RSA-8192's. Every ML-DSA signature is bigger than that. The limit is now
-  6,200 bytes, just above ML-DSA-87's 6,170 base64url characters. This kind of silent assumption is what a
+- **A limit that had to move.** joserfc refused any signature over 1,024 base64url characters, a guard against oversized
+  input. That leaves room for RSA keys up to 6,144 bits, but the smallest ML-DSA signature is 3,227 characters. The
+  limit is now 6,200, just above ML-DSA-87's 6,170. This kind of silent assumption is what a
   post-quantum migration tends to turn up.
-- **Interoperability.** All of RFC 9964's Appendix A examples verify, and the key thumbprints match their `kid`s. Our
+- **Key sets that survive the future.** In v1.0.0, one `AKP` key with an algorithm the library didn't know made the
+  whole key set fail to load, so a gate would have rejected every token. Unknown keys are now skipped. We found this by
+  testing our fork against cases raised in the review of the upstream PR.
+- **Interoperability.** All of RFC 9964's JOSE examples (Appendix A.1) verify, and the key thumbprints match their `kid`s. Our
   keys match OpenSSL 3.5's, and tokens signed by either side verify on the other (`tests/test_openssl_interop.py`,
   run on CI on Linux, Windows and macOS).
 
@@ -177,7 +182,7 @@ Keys are generated at run time and never written to disk. `.gitignore` blocks ke
 | Path | What it is |
 |---|---|
 | `pqjwt/service.py` | `AuthServer`, `ResourceServer`, the three phases and the downgrade checks |
-| `pqjwt/legacy.py` | the only classical (ECDSA) code, deleted in phase 3 |
+| `pqjwt/legacy.py` | the service's only classical (ECDSA) code, deleted in phase 3 |
 | `pqjwt/bench.py`, `pqjwt/chart.py` | the measurements and the SVG chart (no plotting library) |
 | `tests/` | 40+ tests for the service, the attacks and the sizes, plus the OpenSSL cross-checks |
 | `scans/` | crypto inventories and diffs, before and after |
@@ -185,8 +190,11 @@ Keys are generated at run time and never written to disk. `.gitignore` blocks ke
 
 ## Limits
 
-- ML-DSA in `cryptography` needs version 50 or newer. The joserfc support lives in our fork until an upstream PR is
-  accepted, and this project pins the fork's exact commit.
+- This project requires `cryptography` 50 or newer, the version it's tested with. ML-DSA itself arrived in 47, and in 48
+  for builds that use OpenSSL 3.5.
+- The joserfc support lives in our fork, and this project pins the fork's exact commit. Someone else has proposed the
+  same feature upstream, in [authlib/joserfc#129](https://github.com/authlib/joserfc/pull/129), so we haven't opened a
+  competing PR. If that one is released, the sensible next step is to switch to it and retire the fork.
 - These are signatures only. Encrypted tokens (JWE) would need ML-KEM, which RFC 9964 doesn't cover.
 - Timings come from one laptop. The ratios hold up better than the absolute numbers.
 

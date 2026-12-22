@@ -42,6 +42,15 @@ def test_jwks_keys_per_phase():
 
 
 @pytest.mark.parametrize("phase", PHASES)
+def test_unknown_key_in_jwks_does_not_lock_users_out(phase):
+    """An issuer may publish a newer algorithm before this gate understands it."""
+    auth = AuthServer(phase=phase)
+    future = {"kty": "AKP", "alg": "FUTURE-1", "kid": "future", "pub": "AAAA"}
+    api = ResourceServer(jwks={"keys": [future, *auth.jwks()["keys"]]}, phase=phase)
+    assert api.verify(auth.issue("alice", "read"))["sub"] == "alice"
+
+
+@pytest.mark.parametrize("phase", PHASES)
 def test_impostor_key_is_rejected(phase):
     _, api = make(phase)
     impostor = AuthServer(phase=phase)  # same kids, different keys
